@@ -818,7 +818,7 @@ const GUIDE = [
     ['Stretch: Kneeling Lat Stretch', '2 x 30 sec'],
     ['Stretch: Thread the Needle', '2 x 30 sec each side'],
     ['Stretch: Upper Trap', '2 x 30 sec each side']
-  ], note: 'Shape, not bulk: rows and rear delts for a defined back, side delts for an hourglass line, no shrugs or upright rows. Do each pair back to back, then rest 90 sec. Sprints: 2 min easy between, skip on a tired day. About 60 min with warm-up and cool-down.' },
+  ], note: 'Shape, not bulk: rows and rear delts for a defined back, side delts for a balanced shoulder line, no shrugs or upright rows. Do each pair back to back, then rest 90 sec. Sprints: 2 min easy between, skip on a tired day. About 60 min with warm-up and cool-down.' },
   { focus: 'Lower Body', items: [
     ['Hip Thrusts', '4 x 8-10'],
     ['Cable Pull-throughs', '3 x 12'],
@@ -836,7 +836,7 @@ const GUIDE = [
     ['Stretch: Figure-4 Glute', '2 x 30 sec each side'],
     ['Stretch: Standing Hamstring', '2 x 30 sec each leg'],
     ["Stretch: Child's Pose", '60 sec']
-  ], note: 'Glute day in the style of The LA Booty Builder: hip-thrust led, glute isolation, no squats or leg presses so the thighs stay lean. Back-safe: no heavy barbell deadlifts or back squats; keep a neutral spine and stop a set when form slips. Squeeze and pause at the top of every rep. About 60 min.' }
+  ], note: 'Glute day in the style of The LA Booty Builder: hip-thrust led, glute isolation, no squats or leg presses, to keep the work on the glutes. Back-safe: no heavy barbell deadlifts or back squats; keep a neutral spine and stop a set when form slips. Squeeze and pause at the top of every rep. About 60 min.' }
 ];
 /* ---------- Guide: how to do each exercise ---------- */
 // Side-view stick figures drawn here, start and end position. Points on a 100 x 100 grid, floor at y 92:
@@ -1239,7 +1239,7 @@ function saveTopReps(v){
    Each one is saved as a line in the day's notes, "[Protein 08:10] 40 g shake", so sync,
    backups, CSV and the coaches carry on reading plain notes. The topic is also kept as a tag. */
 const ENTRY_RE = /^\[([^\]]+?) (\d{1,2}:\d{2})\]\s?(.*)$/;
-const TOPIC_HINT = { Shoulder: 'e.g. slight twinge on overhead press', Sleep: 'e.g. 6 hours, woke twice',
+const TOPIC_HINT = { Shoulder: 'e.g. felt fine on presses', Sleep: 'e.g. 6 hours, woke twice',
   Energy: 'e.g. strong all session', Carbs: 'e.g. rice and potatoes at lunch', Protein: 'e.g. 40 g shake' };
 let composeTopic = null;
 function parseNotes(notes){
@@ -1588,7 +1588,7 @@ function bodyCard(m){
   }
   return `<div class="card"><h2>BMI &amp; body composition</h2>
     <div class="pbs three">${cells.map(([v, l]) => `<div class="pb"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
-    <p class="muted" style="margin:10px 0 0">Height ${h} m. BMI only knows height and weight, so it can't tell muscle from fat, and with your muscle it reads high. Your waist and body fat tell you more; around 0.5 of your height is the usual waist guide. Update them under Setup.</p></div>`;
+    <p class="muted" style="margin:10px 0 0">Height ${h} m. BMI only knows height and weight, so it can't tell muscle from fat. Your waist and body fat tell you more; around 0.5 of your height is the usual waist guide. Update them under Setup.</p></div>`;
 }
 // Apple Health panels: monthly averages of steps, active energy, resting heart rate, HRV and sleep.
 function healthMonths(){
@@ -1797,14 +1797,14 @@ function renderSettings(){
         <div><label class="fld">Weight at start (kg)</label><input type="text" inputmode="decimal" id="gMjKg" value="${g.mj_start_kg ?? ''}" placeholder="e.g. 66"></div>
       </div>
       <div class="row2">
-        <div><label class="fld">Height (m)</label><input type="text" inputmode="decimal" id="gHeight" value="${g.height_m ?? ''}" placeholder="e.g. 1.71"></div>
-        <div><label class="fld">Waist (inches)</label><input type="text" inputmode="decimal" id="gWaist" value="${g.waist_in ?? ''}" placeholder="e.g. 34"></div>
+        <div><label class="fld">Height (m)</label><input type="text" inputmode="decimal" id="gHeight" value="${g.height_m ?? ''}" placeholder="e.g. 1.65"></div>
+        <div><label class="fld">Waist (inches)</label><input type="text" inputmode="decimal" id="gWaist" value="${g.waist_in ?? ''}" placeholder="e.g. 28"></div>
       </div>
       <label class="fld">Body fat estimate (%)</label>
       <input type="text" inputmode="text" id="gBodyFat" value="${Array.isArray(g.body_fat) ? (g.body_fat[0] === g.body_fat[1] ? g.body_fat[0] : g.body_fat.join('-')) : ''}" placeholder="e.g. 15-18, or a single figure">
       <p class="muted" style="margin:6px 0 0">Height, waist and body fat feed the BMI and body composition panel on Stats. All optional.</p>
       <div class="row2">
-        <div><label class="fld">Daily protein target (g)</label><input type="text" inputmode="numeric" id="gProtein" value="${g.protein_target_g ?? ''}" placeholder="optional, e.g. 160"></div>
+        <div><label class="fld">Daily protein target (g)</label><input type="text" inputmode="numeric" id="gProtein" value="${g.protein_target_g ?? ''}" placeholder="optional, e.g. 100"></div>
         <div></div>
       </div>
       <label class="fld">Rest days</label>
@@ -1899,9 +1899,9 @@ function readGoalForm(){
   // Body measurements are optional: blank clears them.
   const raw = id => String(document.getElementById(id).value).trim();
   if(raw('gHeight') === '') g.height_m = null;
-  else { const h = num('gHeight'); if(!(h >= 1.2 && h <= 2.3)){ toast('Height should be in metres, like 1.71'); return null; } g.height_m = Math.round(h * 100) / 100; }
+  else { const h = num('gHeight'); if(!(h >= 1.2 && h <= 2.3)){ toast('Height should be in metres, like 1.65'); return null; } g.height_m = Math.round(h * 100) / 100; }
   if(raw('gWaist') === '') g.waist_in = null;
-  else { const wi = num('gWaist'); if(!(wi >= 20 && wi <= 70)){ toast('Waist should be in inches, like 34'); return null; } g.waist_in = Math.round(wi * 2) / 2; }
+  else { const wi = num('gWaist'); if(!(wi >= 20 && wi <= 70)){ toast('Waist should be in inches, like 28'); return null; } g.waist_in = Math.round(wi * 2) / 2; }
   const bfm = raw('gBodyFat').replace(/,/g, '.').replace(/%/g, '').match(/^(\d+(?:\.\d+)?)(?:\s*[-–to]+\s*(\d+(?:\.\d+)?))?$/);
   if(raw('gBodyFat') === '') g.body_fat = null;
   else if(!bfm){ toast('Body fat like 15-18, or a single figure'); return null; }
@@ -1911,7 +1911,7 @@ function readGoalForm(){
     g.body_fat = [lo, hi];
   }
   if(raw('gProtein') === '') g.protein_target_g = null;
-  else { const pg = num('gProtein'); if(!(pg >= 30 && pg <= 400)){ toast('Protein target should be in grams, like 160'); return null; } g.protein_target_g = Math.round(pg); }
+  else { const pg = num('gProtein'); if(!(pg >= 30 && pg <= 400)){ toast('Protein target should be in grams, like 100'); return null; } g.protein_target_g = Math.round(pg); }
   const rest = [...document.querySelectorAll('#gRest input:checked')].map(x => x.value);
   if(rest.length > 4){ toast('Pick up to 4 rest days'); return null; }
   g.rest_days = rest;
@@ -2038,7 +2038,7 @@ function welcomeHTML(){
   const off = w ? Math.max(0, start - w.current) : 0;
   const pct = w && start > target ? Math.max(0, Math.min(1, (start - w.current) / (start - target))) : 0;
 
-  // Progress drawn as a weight plate: gold arc from 0 to the share of 97 -> 80 kg done.
+  // Progress drawn as a weight plate: gold arc from 0 to the share of the way from start to goal weight.
   const R = 96, C = 2 * Math.PI * R;
   const bolts = [...Array(8)].map((_, i) => { const a = (i + .5) * Math.PI / 4;
     return `<circle cx="${(130 + 74 * Math.cos(a)).toFixed(1)}" cy="${(130 + 74 * Math.sin(a)).toFixed(1)}" r="2.6" style="fill:rgba(244,239,228,.14)"/>`; }).join('');
